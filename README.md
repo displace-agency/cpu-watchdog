@@ -15,10 +15,8 @@ Shell script + launchd. No dependencies.
 ## Install
 
 ```bash
-# Copy the script
-mkdir -p ~/scripts
-cp cpu-watchdog.sh ~/scripts/
-chmod +x ~/scripts/cpu-watchdog.sh
+# The LaunchAgent runs the script in place from this repo (no copy)
+chmod +x cpu-watchdog.sh
 
 # Update the plist with your username
 sed -i '' "s|/Users/v0687|$HOME|g" com.user.cpu-watchdog.plist
@@ -68,7 +66,7 @@ Running multiple Claude Code sessions building websites simultaneously pushed Te
 |------|---------|
 | `cpu-watchdog.sh` | Monitor script |
 | `com.user.cpu-watchdog.plist` | launchd auto-start config |
-| `~/scripts/.cpu-watchdog-state` | Runtime state (created automatically) |
+| `~/Library/Application Support/cpu-watchdog/state` | Runtime state (created automatically) |
 
 ## Configuration
 

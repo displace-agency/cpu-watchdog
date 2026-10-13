@@ -2,7 +2,8 @@
 # CPU Watchdog — Runaway Process Monitor
 # Checks for processes using >200% CPU and alerts after 2 consecutive minutes.
 
-STATE_FILE="$HOME/scripts/.cpu-watchdog-state"
+STATE_FILE="$HOME/Library/Application Support/cpu-watchdog/state"
+mkdir -p "$(dirname "$STATE_FILE")"
 THRESHOLD=200
 ALERT_AFTER_SECS=120  # 2 minutes
 LOG="/tmp/cpu-watchdog.log"

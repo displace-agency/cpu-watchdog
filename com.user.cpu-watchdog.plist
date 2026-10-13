@@ -7,7 +7,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>/Users/YOUR_USERNAME/scripts/cpu-watchdog.sh</string>
+        <string>/Users/YOUR_USERNAME/websites/*TOOLS/tool-cpu-watchdog/cpu-watchdog.sh</string>
     </array>
     <key>StartInterval</key>
     <integer>30</integer>
