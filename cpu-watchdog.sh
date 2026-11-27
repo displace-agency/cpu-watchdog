@@ -15,6 +15,18 @@ log() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') $1" >> "$LOG"
 }
 
+# run record (CONTRACT 2): one per run; n = processes acted on (tracked, alerted or cleared = new log lines)
+_RUN_T0=$(date +%s)
+_RUN_LINES0=$(wc -l < "$LOG" 2>/dev/null | tr -d ' ')
+_run_record() {
+  local rc=$? n
+  n=$(( $(wc -l < "$LOG" 2>/dev/null | tr -d ' ') - ${_RUN_LINES0:-0} ))
+  [ "$n" -lt 0 ] && n=0
+  "$HOME/websites/automations/bin/jarvis-run-log" cpu-watchdog --result "$([ "$rc" -eq 0 ] && echo ok || echo problem)" --out "$n processes acted on this run" --n "$n" --unit "processes acted on" --start "$_RUN_T0" --cost-basis local >/dev/null 2>&1 || true
+  exit $rc
+}
+trap _run_record EXIT
+
 # Create state file if missing
 touch "$STATE_FILE"
 
