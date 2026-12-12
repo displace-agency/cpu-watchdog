@@ -60,7 +60,7 @@ ps aux | awk -v thresh="$THRESHOLD" 'NR>1 && $3+0 > thresh {print $2, $3, $11}' 
     if [ "$ELAPSED" -ge "$ALERT_AFTER_SECS" ]; then
       MINUTES=$((ELAPSED / 60))
       log "ALERT: $PROC_NAME (PID $PID) at ${CPU}% CPU for ${MINUTES}+ min"
-      osascript -e "display notification \"$PROC_NAME (PID $PID) at ${CPU}% CPU for ${MINUTES}+ min\" with title \"CPU Watchdog\" subtitle \"Runaway process detected\""
+      "$HOME/.local/bin/notify" -title "CPU Watchdog" -subtitle "Runaway process detected" -message "$PROC_NAME (PID $PID) at ${CPU}% CPU for ${MINUTES}+ min" -group cpu-watchdog
       # Update timestamp so next alert is ~2 min later
       sed -i '' "/^$PID /d" "$STATE_FILE"
       echo "$PID $NOW $PROC_NAME $CPU" >> "$STATE_FILE"
